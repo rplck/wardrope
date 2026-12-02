@@ -1,0 +1,85 @@
+### Для VS Code (расширение REST Client). Переменные:
+@host = http://localhost:3000/api
+@token = ВСТАВЬТЕ_ТОКЕН_ИЗ_login
+
+### Регистрация (роль всегда user)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "name": "Тест", "email": "test@example.com", "password": "Test12345" }
+
+### Вход
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "user@wardrobe.local", "password": "User12345" }
+
+### Профиль
+GET {{host}}/auth/me
+Authorization: Bearer {{token}}
+
+### Без токена -> 401
+GET {{host}}/items
+
+### Список вещей (фильтры: q, category, laundry, fav, sort, page, limit)
+GET {{host}}/items?category=Футболки&sort=name
+Authorization: Bearer {{token}}
+
+### Создать вещь -> 201
+POST {{host}}/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Шапка", "category": "Аксессуары", "color": "Серый", "season": "Зима", "price": 5000 }
+
+### Невалидные данные -> 400
+POST {{host}}/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "", "category": "Шляпы" }
+
+### Вещь по id (с образами) — подставьте id
+GET {{host}}/items/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{token}}
+
+### Изменить вещь
+PATCH {{host}}/items/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "fav": true, "laundry": false }
+
+### Удалить вещь
+DELETE {{host}}/items/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{token}}
+
+### Образы
+GET {{host}}/outfits
+Authorization: Bearer {{token}}
+
+### Надеть образ -> 201 (повтор в тот же день -> 409)
+POST {{host}}/wear-logs
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "outfitId": "00000000-0000-4000-8000-000000000000" }
+
+### Статистика
+GET {{host}}/stats
+Authorization: Bearer {{token}}
+
+### user -> админский раздел: 403
+GET {{host}}/admin/users
+Authorization: Bearer {{token}}
+
+### admin (токен admin) -> 200
+GET {{host}}/admin/users
+Authorization: Bearer {{token_admin}}
+
+### admin: сменить роль
+PATCH {{host}}/admin/users/2/role
+Authorization: Bearer {{token_admin}}
+Content-Type: application/json
+
+{ "role": "admin" }
